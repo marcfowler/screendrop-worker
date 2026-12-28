@@ -36,7 +36,8 @@ const loadShare = createServerFn({ method: "GET" })
 
 export const Route = createFileRoute("/$id")({
   loader: async ({ params }) => {
-    if (!/^[a-f0-9]{8}$/.test(params.id)) throw notFound();
+    // 8 hex characters for Screendrop shares; 15 for recordings moved over from Cap.
+    if (!/^([a-f0-9]{8}|[a-z0-9]{15})$/.test(params.id)) throw notFound();
     const share = await loadShare({ data: params.id });
     if (!share) throw notFound();
     return share;
