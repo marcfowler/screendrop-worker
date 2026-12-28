@@ -15,6 +15,8 @@ type Deployment = {
   databaseName?: string
   databaseId: string
   bucketName: string
+  /** Optional custom domain to serve the worker from, e.g. "share.example.com". */
+  domain?: string
 }
 
 const deploymentFile = resolve(process.cwd(), "screendrop.deploy.json")
@@ -34,6 +36,7 @@ const deployment: Deployment = existsSync(deploymentFile)
 export default defineConfig({
   worker: {
     name: deployment.workerName,
+    ...(deployment.domain ? { domains: [deployment.domain] } : {}),
     compatibilityDate: "2026-07-17",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "@tanstack/react-start/server-entry",
